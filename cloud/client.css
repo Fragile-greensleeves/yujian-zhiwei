@@ -1,0 +1,11 @@
+#classLoad{min-height:100dvh;display:grid;place-items:center;padding:20px;text-align:center;color:var(--accent)}
+#classLoad svg{width:76px;height:76px}
+#classLoad p{margin:12px 0;font-size:16px}
+.recordHelp{color:#74521d;font-size:14px}
+#cloudStatus{color:var(--accent);font-size:13px;min-height:30px;white-space:nowrap;gap:5px}
+#cloudStatus:before{content:"";width:6px;height:6px;border-radius:50%;background:#5f9664}
+#cloudStatus.warning{color:#914523}
+#cloudStatus.warning:before{background:#bc6935}
+#root:has(#classLoad){padding:0;max-width:none}
+.homeDate{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.toolbar small:has(#cloudStatus){display:flex;gap:10px;align-items:center;flex-wrap:wrap;line-height:1.35}

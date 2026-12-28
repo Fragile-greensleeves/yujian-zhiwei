@@ -1,0 +1,55 @@
+/* 15 Pro front view. The 393 x 852 pt screen, frame and controls scale together. */
+:root{--fit:1;--barH:59px;--chin:26px;--screenW:393px;--screenH:852px;--screenR:55px}
+body{position:relative;isolation:isolate;background:radial-gradient(ellipse at 29% 14%,#fff9e8 0,transparent 65%),linear-gradient(140deg,#efefdf,#e0e7d9 80%,#d6dfcf)}
+.handset{
+ position:absolute;left:50%;top:50%;width:426px;height:884.6px;transform:translate(-50%,-50%) scale(var(--fit));transform-origin:center;
+ border-radius:71px;isolation:isolate;
+ background:linear-gradient(90deg,#736f69,#dfdad1 1%,#a9a39b 4%,#b5b2aa 50%,#a09a92 96%,#e1ded7 99%,#615f59);
+ box-shadow:0 0 0 .6px #45433f,0 2px 4px #29241d28,0 17px 32px -9px #2a332648,0 32px 68px -13px #2b35282b;
+}
+.handset:before,.handset:after{content:"";position:absolute;pointer-events:none}
+.handset:before{inset:0;border-radius:inherit;
+ background:linear-gradient(173deg,#ffffffbf 0%,transparent 4%,#15100c50 7%,#fff8ed38 15%,transparent 26%,#fdfbf162 58%,#34241854 86%,transparent 93%,#fff9efb3 98%,#61594899),
+ repeating-linear-gradient(0deg,#ffffff24 0 .55px,transparent .55px 1.5px);
+ box-shadow:inset 0 0 0 .8px #3c3831,inset 0 0 0 1.6px #e9e5dd,inset 0 0 0 2.8px #0002,inset 0 0 0 4px #fff4}
+.handset:after{inset:5.3px;border-radius:66px;box-shadow:0 0 0 .8px #3b3834,0 0 0 1.4px #fff5,inset 0 0 0 1px #111,inset 0 0 0 2px #252526;background:#050505;z-index:0}
+.caseHardware{pointer-events:none;position:absolute;inset:0;z-index:1}
+.caseHardware :is(.buttonAction,.volumeUp,.volumeDown,.buttonSide){
+ position:absolute;left:-3.9px;width:4.4px;height:67px;border-radius:2.5px 0 0 2.5px;
+ background:linear-gradient(#5c5853,#e2ddd2 3%,transparent 7% 94%,#eee8de 97%,#524f49),
+ linear-gradient(90deg,#5b564f,#e1dbd1 27%,#c0bab1 52%,#766f66 87%,#413e3a);
+ box-shadow:-.5px .5px 1px #39352f88}
+.caseHardware .buttonAction{top:165px;height:33px}
+.volumeUp{top:232px}.volumeDown{top:316px}
+.caseHardware .buttonSide{left:auto;right:-3.9px;top:269px;height:105px;transform:scaleX(-1)}
+.antenna{position:absolute;left:0;top:91px;height:6px;width:4.7px;opacity:.7;background:#716e69;box-shadow:421.3px 0 #716e69,0 697px #716e69,421.3px 697px #716e69}
+.antenna:after{content:"";position:absolute;left:324px;top:-91px;width:6px;height:4.5px;background:#817d76;box-shadow:-226px 880px #817d76}
+.receiver{position:absolute;top:6.8px;left:50%;transform:translateX(-50%);width:85px;height:3.5px;border-radius:9px;background:repeating-linear-gradient(90deg,#151515 0 1px,#030303 1px 2px);box-shadow:inset 0 1px 1px #000,0 .4px #333}
+.glassScreen{position:absolute;left:16.5px;top:16.3px;isolation:isolate;background:var(--canvas);width:var(--screenW);height:var(--screenH);border-radius:var(--screenR);overflow:hidden;z-index:2}
+.deviceBar{display:flex;justify-content:space-between;align-items:center;height:var(--barH);position:relative;padding:0 31px 1px 0;font-weight:610;font-size:17px;letter-spacing:-.45px;color:#0b0b0c;user-select:none;pointer-events:none}
+#deviceTime{width:136px;text-align:center;font-variant-numeric:tabular-nums}
+.deviceBar i{position:absolute;left:50%;top:11px;transform:translateX(-50%);height:37px;width:125px;border-radius:22px;background:black}
+.deviceBar i:after{content:"";position:absolute;width:12px;height:12px;right:12.5px;top:12.5px;border-radius:50%;background:radial-gradient(ellipse at 35% 24%,#414461 0%,#20233b 16%,transparent 34%),radial-gradient(ellipse at 67% 76%,#212a49,#090912 44%,#020204 70%);box-shadow:0 0 0 2px #08080a,0 0 0 3px #0d0d10}
+.glassScreen:after{content:"";position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:139px;height:5px;border-radius:8px;background:#101011;z-index:20;pointer-events:none}
+#root,#root:has(#classLoad){height:calc(100% - var(--barH) - var(--chin));max-width:none;box-shadow:none}
+#classLoad{min-height:100%}
+#root .phone{width:100%;height:100%;border-radius:0}
+.phone .phoneScroll{padding:4px 20px 24px;height:calc(100% - 76px)}
+.phone .phoneTabs{bottom:5px}
+.phone .hero.lake{min-height:148px}
+.phone .hero.lake h2{font-size:22px}
+#editor{position:absolute;inset:var(--barH) 0 0;align-items:end}
+#editor .sheet{width:100%;max-height:100%;border-radius:28px 28px 0 0;padding:0 17px 38px}
+#editor .noteOptions{grid-template-columns:minmax(0,1fr)}
+#editor .avatarRow{gap:2px}
+#editor .avatarRow .av{width:39px;height:39px}
+#editor .avatarRow button>span:last-child{font-size:13px}
+#dlg{width:367px;max-width:none;max-height:740px;padding:18px;inset:calc(50% + 16px * var(--fit)) auto auto 50%;margin:0;box-shadow:0 14px 32px #362b1a24;transform:translate(-50%,-50%) scale(var(--fit));transform-origin:center;animation:none}
+#dlg::backdrop{inset:0;width:calc(var(--screenW) * var(--fit));height:calc(var(--screenH) * var(--fit));margin:auto;border-radius:calc(var(--screenR) * var(--fit))}
+#toast{position:absolute;bottom:calc(88px + var(--chin));max-width:94%;width:max-content}
+.private{margin:auto;width:var(--screenW);height:var(--screenH);border-radius:var(--screenR);transform:scale(var(--fit))}
+.private .paper{max-width:90%}
+@media(prefers-reduced-motion:no-preference){
+ #editor .sheet{animation-name:deviceSheet;transform-origin:50% 100%}
+ @keyframes deviceSheet{from{transform:scale(.985)}}
+}

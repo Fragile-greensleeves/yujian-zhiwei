@@ -1,0 +1,89 @@
+/* The archive can be a third column on the web or the entire phone screen. */
+.growth{container:growth / inline-size;min-width:0}
+.growth .headStudent{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;align-items:center}
+.growth .headStudent .pill{display:inline-flex;background:var(--accent);color:#fffdf3;min-height:44px;font-size:16px;padding-inline:16px;gap:6px}
+.growth .headStudent .seg{grid-area:auto;width:auto;display:flex;gap:2px;padding:3px;background:#eceada;border-radius:999px}
+.growth .headStudent .seg button{padding:7px 14px;min-height:36px;font-size:15px;flex:1;border-radius:999px;color:#4d5a4f}
+.growth .headStudent .seg .selected{color:var(--ink);font-weight:600;background:var(--paper);box-shadow:0 1px 5px #3f48221c,0 0 0 .5px #4f49240c}
+.growth .headStudent .gPerson{justify-content:flex-start;gap:10px;min-width:0}
+.growth .gPerson>.ico{width:18px;height:22px;color:var(--accent)}
+.growth .personName{min-width:0}
+.growth .personName h1{font-size:26px;letter-spacing:-.02em;line-height:1.2;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.growth .headStudent .av{width:50px;height:50px;flex:none}
+.growth .personName small{display:block;letter-spacing:.015em;margin-top:3px;line-height:1.3;font-variant-numeric:tabular-nums}
+.growth .hero.sky{min-height:164px}
+.growth .hero.sky h2{font-size:25px;line-height:1.25;margin:8px 0 6px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.growth .hero.sky .copy{max-width:60%}
+.growth .hero.sky .txt{font-size:16px;min-height:40px;margin-bottom:-7px}
+.growth .hero.sky p{font-size:16px}
+.growth .hero.sky .cover:after{background:linear-gradient(90deg,var(--tone) 0%,var(--tone) 35%,transparent 71%),linear-gradient(90deg,var(--tone),transparent 135px) right center/min(100%,630px) 100% no-repeat}
+.growth .event,.growth .evtext,.growth .steps li>div{min-width:0;overflow-wrap:anywhere}
+.growth .event{scroll-margin-block:18px}
+.growth .event .paper{background:var(--paper)}
+.growth .event .between{column-gap:10px;row-gap:2px}
+.growth .gRecordActions .txt{min-height:40px;font-size:15px}
+.growth .gRecordActions .gDelete{color:#994533}
+.growth .gRecordActions .row{gap:20px}
+.growth .gGrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,1fr);gap:24px;align-items:start}
+.growth .gGrid>section{min-width:0}
+.growth .gGrid>section:only-child{grid-column:1 / -1}
+.growth .gGrid h2,.growth .gReview h2{font-size:20px}
+.growth .gSources{gap:12px;margin-top:10px}
+.growth .gEvidence{padding:14px 18px 18px;background:var(--paper);border-radius:16px}
+.growth .gEvidence p,.growth .gReview small+p{margin:5px 0 0}
+.growth .gEvidence .between{min-height:36px}
+.growth .gEvidence b{display:block;font-size:16px}
+.growth .gReview>p{margin:0}
+.growth .gReview>h2+p{margin-top:-8px}
+.growth .gReview>*:not(.full):is(.action,.soft,.txt){align-self:flex-start}
+.growth .gReview .action:only-child,.growth .gReview .options+.action{align-self:stretch}
+.growth .gQuestion{background:var(--paper);padding:14px 16px;border-radius:15px}
+.growth .gGrid .choice{font-size:16px;min-height:48px}
+.growth .gGrid .steps{margin:18px 0;gap:16px}
+.growth .steps li{gap:10px}
+.growth .steps li p{margin-top:3px}
+.growth .steps+.between{gap:8px}
+.gSource{display:flex;gap:12px;padding:12px 2px;align-items:flex-start;cursor:pointer}
+.gSource+.gSource{border-top:1px solid var(--line)}
+.gSource input{appearance:auto;-webkit-appearance:checkbox;width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--accent)}
+.gSource>span{min-width:0;margin:0;color:var(--ink);font-size:16px}
+.gSource small{display:block;margin:0 0 4px}
+@container growth (max-width:689px){
+  .growth .headStudent{grid-template-columns:minmax(0,1fr) auto;gap:16px 8px;margin-bottom:18px}
+  .growth .headStudent .seg{grid-column:1 / -1;grid-row:2;width:100%}
+  .growth .headStudent .seg button{padding-inline:6px;min-height:39px}
+  .growth .headStudent .gPerson{gap:8px}
+  .growth .gGrid{grid-template-columns:minmax(0,1fr);gap:18px}
+  .growth .hero.sky .copy{max-width:62%}
+  .growth .hero.sky .cover:after{background:linear-gradient(90deg,var(--tone) 0%,var(--tone) 46%,transparent 76%)}
+}
+@container growth (max-width:460px){
+  .growth .headStudent .av{width:42px;height:42px}
+  .growth .personName h1{font-size:23px}
+  .growth .personName small{font-size:13px}
+  .growth .headStudent .pill{padding-inline:13px;font-size:15px}
+  .growth .hero.sky{padding:18px;min-height:148px;border-radius:18px}
+  .growth .hero.sky .copy{max-width:67%}
+  .growth .hero.sky h2{font-size:21px;line-height:1.32}
+  .growth .hero.sky p,.growth .hero.sky .txt{font-size:15px}
+  .growth .hero.sky .cover:after{background:linear-gradient(90deg,var(--tone) 0%,var(--tone) 53%,transparent 80%)}
+  .growth .hero.sky .cover .sun{display:none}
+  .growth .hero.sky .meta{font-size:13px}
+  .growth .gGrid{margin-top:18px}
+  .growth .gEvidence,.growth .gGrid>.paper,.growth .gGrid>.panel{padding:15px 16px 17px}
+  .growth .timeline{padding-left:15px}
+  .growth .event:before{left:-21px}
+  .growth .event .paper{padding:15px 15px 8px}
+  .growth .event .between{margin-top:6px}
+  .growth .event{margin-bottom:19px}
+  .growth .gRecordActions .txt{min-height:44px}
+}
+@container growth (max-width:330px){
+  .growth .headStudent .gPerson{gap:5px}
+  .growth .headStudent .pill{padding-inline:11px}
+  .growth .headStudent .seg button{padding-inline:3px;font-size:14px}
+  .growth .gRecordActions .row{gap:14px}
+  .growth .hero.sky .copy{max-width:70%}
+  .growth .hero.sky .meta{gap:4px}
+  .growth .steps+.between .txt{font-size:14px}
+}

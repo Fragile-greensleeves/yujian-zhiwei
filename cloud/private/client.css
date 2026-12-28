@@ -1,0 +1,15 @@
+#loginGate{display:grid;place-items:center;min-height:100dvh;padding:22px;background:radial-gradient(ellipse at 25% 0,#fcf3ce,transparent 60%),linear-gradient(145deg,#fcf8ec,#e9efdf)}
+#cloudForm{background:var(--paper);padding:clamp(20px,5vw,36px);width:min(400px,100%);border-radius:28px;box-shadow:0 12px 55px #40542c10}
+#cloudForm .sproutLogo{width:72px;margin-bottom:15px}
+#cloudForm h1{font-size:29px}
+#cloudForm p{margin:8px 0 22px;font-size:16px}
+#cloudForm .action{margin-top:18px;min-height:50px;font-size:17px}
+#cloudForm small{margin-top:14px;display:block;font-size:13px}
+#cloudForm input{min-height:50px}
+#cloudStatus{color:var(--accent);font-size:13px;min-height:30px;white-space:nowrap;gap:5px}
+#cloudStatus:before{content:"";width:6px;height:6px;border-radius:50%;background:#5f9664}
+#cloudStatus.warning{color:#914523}
+#cloudStatus.warning:before{background:#bc6935}
+#root:has(#loginGate){padding:0;max-width:none}
+.homeDate{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.toolbar small:has(#cloudStatus){display:flex;gap:10px;align-items:center;flex-wrap:wrap;line-height:1.35}

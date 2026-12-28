@@ -1,0 +1,5 @@
+{
+ "envId":"YOUR_ENV_ID",
+ "functionRoot":"./functions",
+ "functions":[{"name":"yj-web","type":"HTTP","runtime":"Nodejs20.19","timeout":28,"memorySize":256,"installDependency":false,"description":"育见知微双端同步与 AI 服务"}]
+}

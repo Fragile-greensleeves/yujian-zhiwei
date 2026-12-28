@@ -1,0 +1,104 @@
+/* Desktop companion. Only the leaf and the open menu claim pointer events. */
+#companion{position:fixed;z-index:18;width:86px;height:86px;pointer-events:none;user-select:none;-webkit-user-select:none;color:#20342b}
+#companion[hidden],#leafMenu[hidden],body:has(.private) #companion{display:none}
+#leafHandle{
+  position:relative;display:block;width:100%;height:100%;padding:0;
+  cursor:grab;pointer-events:auto;touch-action:none;-webkit-touch-callout:none;
+  border-radius:40%;background:none;outline-offset:3px;
+  filter:drop-shadow(0 1px 0 #fffdf0aa) drop-shadow(0 4px 7px #31433221)
+}
+#leafHandle:active{transform:none;cursor:grabbing}
+#leafHandle svg{display:block;position:absolute;inset:0;height:100%;width:100%;overflow:visible}
+#leafHandle .lf-shadow{opacity:.22;transform-origin:17px 32px}
+#leafHandle .lf-float{transform-origin:17px 29px}
+#leafHandle .lf-blink{transform-origin:15px 18px}
+#companion:not([data-state="idle"]) .lf-star,#companion .leafMarks>g{display:none}
+#companion[data-state="writing"] .leafPencil,
+#companion[data-state="thinking"] .leafThought,
+#companion[data-state="resting"] .leafDream,
+#companion[data-state="success"] .leafConfetti,
+#companion[data-state="reminder"] .leafBell,
+#companion[data-state="done"] .leafDone{display:block}
+.leafHint{
+  position:absolute;bottom:calc(100% + 5px);right:0;
+  color:#284634;background:#fffdf6f7;box-shadow:0 3px 16px #253c2c12,0 0 0 1px #31433212;
+  font-size:13px;font-weight:550;text-align:center;padding:7px 12px;
+  border-radius:14px;white-space:nowrap;
+  opacity:0;transition:opacity .18s .18s
+}
+#companion.leafAtLeft .leafHint{right:auto;left:0}
+#companion.leafAtTop .leafHint{bottom:auto;top:calc(100% + 4px)}
+#companion:not([data-state="dragging"]) #leafHandle[aria-expanded="false"]:is(:focus-visible,:hover) .leafHint,
+#companion[data-state="success"] #leafHandle[aria-expanded="false"] .leafHint{opacity:1}
+#leafMenu{
+  position:fixed;pointer-events:auto;overflow:auto;width:min(202px,calc(100vw - 16px));max-height:calc(100dvh - 16px);
+  border-radius:20px;box-shadow:0 15px 45px #12251a24,0 1px 5px #1f3f2512,0 0 0 1px #364c3317;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:#fffdf6f7;
+  padding:8px;line-height:1.4
+}
+#leafMenu header{display:flex;align-items:center;gap:9px;padding:8px 11px 12px;border-bottom:1px solid #33402a1c;margin-bottom:5px}
+#leafMenu header b{font-size:16px;font-weight:650}
+#leafMenu header small{font-size:13px;color:#5f6959}
+#leafMenu button{width:100%;justify-content:flex-start;gap:11px;min-height:39px;font-size:15px;font-weight:500;padding:7px 11px;border-radius:11px}
+#leafMenu button .ico{color:#355f4a;width:18px;height:18px}
+#leafMenu button:hover,#leafMenu button:focus-visible{background:#eaf0df}
+#leafMenu button:nth-last-of-type(2){margin-top:6px}
+#leafMenu button:is([data-leaf="hide"],[data-leaf="home"]){font-size:14px;color:#606f5f}
+#companion[data-state="dragging"] .lf-float{animation:none;transform:translateY(-2px) rotate(var(--leaf-lean,0deg))}
+#companion[data-state="dragging"] .lf-shadow{opacity:.12;transform:scaleX(.65)}
+#companion[data-state="writing"] .lf-float{animation:leafNod 1.5s ease-in-out infinite}
+#companion[data-state="writing"] .lf-blink{transform:translate(-.5px,1px);animation:none}
+#companion .leafPencil{transform-origin:7px 21px;animation:leafWrite 1.5s ease-in-out infinite}
+#companion[data-state="thinking"] .lf-float{animation:leafPonder 3.4s ease-in-out infinite}
+#companion[data-state="thinking"] .lf-blink{transform:translate(-.5px,-1px);animation:none}
+.leafThought path{animation:leafDots 1.65s ease-in-out infinite}
+.leafThought path:nth-child(2){animation-delay:.16s}
+.leafThought path:nth-child(3){animation-delay:.32s}
+#companion[data-state="reminder"] .lf-float{animation:leafNotice 4s ease-in-out infinite}
+.leafBell{transform-origin:5px 1px;animation:leafRing 4s ease-in-out infinite}
+#companion[data-state="success"] .lf-float{animation:leafJump 1.1s ease-in-out 1}
+#companion[data-state="success"] .lf-shadow{animation:leafLift 1.1s ease-in-out 1}
+.leafConfetti{transform-origin:16px 12px;animation:leafCelebrate .93s ease-out 2}
+#companion[data-state="done"] .lf-float{animation:leafBow 5.5s ease-in-out infinite}
+#companion[data-state="resting"] .lf-float{animation:leafBreathe 4s ease-in-out infinite}
+#companion[data-state="resting"] .lf-blink{transform:scaleY(.22);animation:none}
+#companion[data-state="resting"] .lf-blink path:last-child{display:none}
+.leafDream{animation:leafDreaming 4s ease-in-out infinite}
+@keyframes leafNod{0%,100%{transform:rotate(-2deg)}26%,67%{transform:translateY(1px) rotate(-5deg)}50%{transform:rotate(-3deg)}}
+@keyframes leafWrite{0%,100%{transform:translate(0,-1px)}25%{transform:translate(2px,1px) rotate(8deg)}47%{transform:translate(1px,0)}68%{transform:translate(3px,1px) rotate(7deg)}}
+@keyframes leafPonder{0%,100%{transform:rotate(2deg)}48%,68%{transform:translateY(-1px) rotate(8deg)}}
+@keyframes leafDots{0%,50%,100%{opacity:.5}25%{opacity:1;transform:translateY(-1.5px)}}
+@keyframes leafNotice{0%,18%,100%{transform:none}5%,13%{transform:translateY(-1.8px)}9%{transform:scaleY(.95)}}
+@keyframes leafRing{0%,20%,100%{transform:none}4%,12%{transform:rotate(-16deg)}8%,16%{transform:rotate(16deg)}}
+@keyframes leafJump{0%,80%,100%{transform:none}10%,44%{transform:scale(1.06,.91)}26%{transform:translateY(-5px) rotate(6deg)}60%{transform:translateY(-3px) rotate(-5deg)}}
+@keyframes leafLift{0%,44%,80%,100%{transform:none}26%,60%{transform:scaleX(.62);opacity:.1}}
+@keyframes leafCelebrate{0%{opacity:0;transform:scale(.6)}32%{opacity:1}100%{opacity:0;transform:translateY(-3px) scale(1.15)}}
+@keyframes leafBow{0%,30%,100%{transform:none}10%,16%{transform:scaleY(.92) rotate(-6deg)}23%{transform:translateY(-1px) rotate(2deg)}}
+@keyframes leafBreathe{0%,100%{transform:rotate(-5deg) scaleY(.88)}50%{transform:rotate(-4deg) scaleY(.94)}}
+@keyframes leafDreaming{0%,100%{opacity:.4}50%{opacity:.93;transform:translate(1px,-1px)}}
+@media(max-width:1179px),(max-height:720px){#companion{width:72px;height:72px}}
+@media(max-width:759px){#companion{width:60px;height:60px}}
+@media(prefers-reduced-motion:reduce){#companion *{animation:none!important;transition:none!important}}
+#companion[data-state^="ai"] .leafHint{opacity:1}
+#companion[data-state="aiWrite"] .leafPencil,
+#companion[data-state="aiSearch"] .leafLens,
+#companion[data-state="aiThink"] .leafThought,
+#companion[data-state="aiPlan"] .leafBook,
+#companion[data-state="aiReview"] :is(.leafBook,.leafDone),
+#companion[data-state="aiFound"] .leafBulb,
+#companion[data-state="aiConfirm"] .leafHand,
+#companion[data-state="aiError"] .leafError{display:block}
+#companion:is([data-state="aiWrite"],[data-state="aiReview"]) .lf-float{animation:leafNod 1.5s ease-in-out infinite}
+#companion:is([data-state="aiThink"],[data-state="aiSearch"]) .lf-float{animation:leafPonder 2.4s ease-in-out infinite}
+#companion .leafLens{animation:leafScan 1.9s ease-in-out infinite}
+#companion .leafPage{transform-origin:17px 25px;animation:leafFlip 1.45s ease-in-out infinite}
+#companion .leafHand{transform-origin:5px 22px;animation:leafWave 2.2s ease-in-out infinite}
+#companion .leafBulb{animation:leafGlow 2s ease-in-out infinite}
+#companion[data-state="aiFound"] .lf-float{animation:leafJump 1s ease-in-out}
+#companion[data-state="aiError"] .lf-float{animation:leafBow 3s ease-in-out infinite}
+@keyframes leafScan{0%,100%{transform:translate(0,1px)}50%{transform:translate(6px,4px)}}
+@keyframes leafFlip{0%,20%{transform:scaleX(1)}80%,100%{transform:scaleX(-1)}}
+@keyframes leafWave{0%,55%,100%{transform:none}15%,42%{transform:rotate(-30deg)}30%{transform:rotate(5deg)}}
+@keyframes leafGlow{50%{transform:translateY(-2px);filter:drop-shadow(0 0 2px #ffb62c)}}
+#leafMenu button[data-leaf="aiClues"]{color:#254c39;font-weight:650;background:#e4ecda}
+#leafMenu button[data-leaf="aiClues"]:hover{background:#d9e6ce}

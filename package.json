@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "@cloudbase/cli": "3.11.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4"
+  },
+  "name": "yujian-zhiwei",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "python3 live/build.py && python3 cloud/build.py",
+    "start": "npm run build && node cloud/local.cjs",
+    "test": "npm run build && node --test cloud/local.test.cjs cloud/server.test.cjs live/server/*.test.js live/qa/*.test.cjs",
+    "build:cloud": "python3 live/build.py && node cloud/prepare.cjs && python3 cloud/build.py --cloud && python3 cloud/build-private.py --cloud"
+  }
+}
