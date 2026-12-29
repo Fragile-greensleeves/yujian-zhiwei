@@ -1,0 +1,4 @@
+.aiGuide{background:#eef2e7;border-radius:18px;padding:15px 17px;display:grid;gap:12px}
+.aiGuide .aiBlock{margin:0;padding:0;background:transparent;border:0}
+.aiGuide .aiBlock small{color:var(--accent);font-size:14px;font-weight:600}
+.aiGuide .aiBlock p{font-size:16px;line-height:1.55;margin:3px 0 0}

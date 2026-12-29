@@ -1,72 +1,74 @@
 # 育见 · 知微
 
-班主任可以随手记下学生的成长片段，回看不同日期的观察，安排后续活动并记录反馈。手机端提供 iPhone 外框和快捷记录，电脑端提供学生档案、日程和可拖动的桌宠「小叶」。
+一款为班主任设计的学生成长助手。用手机随手记录课堂片段，在电脑上回看不同日期的观察，和孩子核对想法，再安排一次可以跟进的小活动。AI 建议可以展开查看原始依据，由老师决定是否采纳。
 
-## 线上入口
+## 在线体验
 
 | 手机端 | 电脑端 |
 | :---: | :---: |
-| [<img src="docs/qr/m.png" width="184" alt="手机端二维码">](https://hot-unicorn-d7g24kz7lc00aa452-1458350181.tcloudbaseapp.com/m/) | [<img src="docs/qr/pc.png" width="184" alt="电脑端二维码">](https://hot-unicorn-d7g24kz7lc00aa452-1458350181.tcloudbaseapp.com/pc/) |
-| [手机端原网址](https://hot-unicorn-d7g24kz7lc00aa452-1458350181.tcloudbaseapp.com/m/) | [电脑端原网址](https://hot-unicorn-d7g24kz7lc00aa452-1458350181.tcloudbaseapp.com/pc/) |
+| [<img src="docs/qr/m.png" alt="手机端二维码" width="172">](https://8.148.220.113/m) | [<img src="docs/qr/pc.png" alt="电脑端二维码" width="172">](https://8.148.220.113/pc) |
+| [https://8.148.220.113/m](https://8.148.220.113/m) | [https://8.148.220.113/pc](https://8.148.220.113/pc) |
 
-两个二维码直接打开腾讯云地址。任何持有链接的人都能修改共享班级，请勿录入真实学生资料。当前线上入口使用本地规则和模板，不消耗 DeepSeek 余额。
+**两个入口免登录，共用一个可编辑班级。** 请只使用虚构材料。其他访客可以看到、修改或删除记录，确认发送的分析请求会使用站点的 DeepSeek 额度。
 
-## 本地运行
+想快速体验，可以点 **AI 发现成长亮点**，选小城、小溪或小雨，勾选不同日期的观察。先看值得探索的方向、五分钟尝试和可观察的行为，再展开核对原文。
 
-准备 **Node.js 24（含 npm）和 Python 3.9 或更高版本**。首次安装依赖需联网。本地运行不需要腾讯云账号、付费 API 或原班级口令。
+## 获取工程
 
-Mac 上可双击根目录的 `启动双端.command`。也可以在项目根目录执行以下命令。
+[下载完整工程 ZIP](https://github.com/Fragile-greensleeves/yujian-zhiwei/releases/latest/download/yujian-zhiwei-ecs-deepseek.zip) · [查看发布记录](https://github.com/Fragile-greensleeves/yujian-zhiwei/releases) · [阿里云部署说明](cloud/ecs/README.md)
+
+包含手机端、电脑端、可拖动桌宠「小叶」、SQLite 同步服务、五项 DeepSeek 功能、原始素材及预构建文件。默认在本机独立运行，不会读写线上班级。工程不含 API 密钥、证书私钥或线上数据库。
+
+## 1. 在 Mac 上启动
+
+1. 克隆仓库或将 ZIP 解压到可写目录，安装 [Node.js 24](https://nodejs.org/)。
+2. 双击根目录的 **启动双端.command**。也可以在解压后的工程目录打开终端，执行 `npm start` 或 `node scripts/start.cjs`。启动已构建版本不需要 npm ci、Python、Nginx 或云账号。
+3. 浏览器打开 [手机端](http://127.0.0.1:8790/m) 和 [电脑端](http://127.0.0.1:8790/pc)。第一次启动会自动生成班级。保持终端开启，按 Control + C 停止。
+
+如端口被占用，在 Mac 上使用 `PORT=8791 npm start`，以终端打印的地址为准。请通过本地服务访问，双击 HTML 无法加载同步接口和图片。127.0.0.1 只供运行服务的电脑访问，iPhone 请使用上方线上入口或自己部署的 HTTPS 地址。
+
+## 2. 启用真实 DeepSeek
+
+将根目录的 `ai.env.example` 复制为同一目录下的 `ai.env`，在文本编辑器中填入 `DEEPSEEK_API_KEY=` 后面的值，保存并重启。原来已经配置过本地版时，可从自己的配置文件中仅复制这一项。避免把密钥放进网页、截图、Git 或分享包。不要直接改 cloud/ 或 live/server/ 下的其他模板。
+
+没有密钥时可使用记录、档案和同步，五个 AI 按钮不会返回模拟结果。设置中的 DeepSeek 状态仅表示服务配置可用，实际分析需要联网、有效密钥和可用余额。默认模型为 deepseek-flash，共享服务每 24 小时最多尝试 60 次。测试脚本使用受控返回值，不会扣费。
+
+## 3. 验证主要功能
+
+| 功能 | 操作 |
+| --- | --- |
+| 双端同步 | 在手机端新增一条虚构记录，等待“已同步”。电脑端保持前台并退出编辑，约 3 秒后检查更新。 |
+| 整理记录 | 记一条 → 关联学生并输入事实 → AI 整理 → 核对后带回编辑。 |
+| 发现成长亮点 | 首页 → AI 发现成长亮点 → 小城、小溪或小雨 → 选两天以上的记录。 |
+| 深入分析 | 采纳发现后，在学生的特质洞察中点 AI 深入分析。可展开详细分析和原文。 |
+| 生成活动 | 核对学生自己的话和老师的理解，进入培养方案生成活动。 |
+| 跟进复盘 | 进入已完成的跟进，补充实际反馈后点 AI 复盘。 |
+
+班级有 48 位虚构学生、55 条观察、4 项日程。三位近期学生各有 3 天的材料。首次启动会按当日平移样例日期，后续保留用户修改。AI 建议包含可探索的方向、五分钟尝试和具体观察点。真实模型每次措辞可能不同。
+
+本地数据在 `.local/ecs/`。停止服务后备份整个目录即可保留进度。如需重新生成样例，停服后把原目录移到其他位置再启动。不要分享自己的数据库、密钥和私有班级备份。
+
+## 4. 从源码构建
+
+预构建版本可直接执行 `npm run test:quick`。若要重新构建，在 Node.js 24 之外还需要 Python 3.9+ 和提供 cwebp 的 WebP 工具。Mac 已安装 Homebrew 时可使用 `brew install webp`。建议使用与打包机器一致的工具版本，详见 docs/BUILD.txt。
 
 ```sh
-npm ci
+npm run build:ecs
+npm run test:quick
 npm start
 ```
 
-- [手机端](http://127.0.0.1:8790/m/) 和 [电脑端](http://127.0.0.1:8790/pc/) 都在本机浏览器中打开。手机端保留完整机身外框。
-- 两个页面共用本机的 PGlite 数据库，与腾讯云隔离。保存后等待「已同步」。另一端在前台空闲时约每 6 秒检查一次更新。
-- 可在一个窗口新增一条虚构记录，在另一个窗口查看、编辑，再回到第一个窗口确认。若两端同时修改会提示冲突，先导出备份再决定是否接收云端版本。
-- 按 Control + C 退出。再次执行 `npm start` 可继续使用。需要备份时，停止服务后完整保存 `cloud/.local/`，其中包含数据库和对应密钥。不要将这个目录分享或提交。
-- 本地端口被占用时可用 `PORT=8791 npm start`。要在另一台设备直接使用，请打开上面的线上地址，或部署自己的实例。
+`npm run build:ecs` 依次处理 live、cloud、cloud/ecs，最终产物在 `cloud/dist/ecs/`。旧的构建中间件也保留在工程中。修改网页、AI 或服务器源码后重新构建并重启。要执行包括旧版存储在内的完整测试，先执行 `npm ci`，再执行 `npm test` 和 `npm run test:ecs`。
 
-## 三种运行方式
-
-| 用途 | 启动方式 | 数据和分析 |
-| --- | --- | --- |
-| 复现当前手机端和电脑端 | `npm start` | 本机共享数据，本地分析 |
-| 独立部署到 CloudBase | [部署手册](docs/cloudbase.md) | 共享区和私有区分表存储，仅私有区可选配 DeepSeek |
-| 运行单教师 DeepSeek 版本 | `npm run build` 后在 Mac 打开 `live/启动育见知微.command` | 使用自己的 API Key 和服务口令，详见 [私有服务说明](live/README.md) |
-
-## 构建和测试
-
-```sh
-npm run build
-npm test
-```
-
-`npm run build` 先将头像、插画、桌宠和交互逻辑打包进 `live/release`，再生成本机共享版 `cloud/static/m/index.html` 和 `cloud/static/pc/index.html`。共享版需要本地服务，不能直接双击 HTML 运行同步。
-
-`npm test` 使用临时数据库与虚构材料，覆盖双端同步、并发冲突、编辑保护、重启持久化、旧数据迁移、服务端权限和五个 AI 环节。模型响应由测试代码提供，测试不向 DeepSeek 发送请求。
-
-## 目录
-
-| 路径 | 内容 |
+| 目录 | 用途 |
 | --- | --- |
-| `live/` | 移动与桌面界面、成长档案、日程、桌宠、头像、背景和基础构建器 |
-| `live/server/` | 单教师服务、DeepSeek 接口和测试 |
-| `cloud/` | 当前双端构建器、手机外框、自动同步、本地运行器、数据库模板和部署配置 |
-| `cloud/functions/yj-web/` | CloudBase HTTP 云函数、校验及加密模块 |
-| `cloud/private/` | 独立私有班级入口 |
-| `docs/qr/` | 两张直达二维码原图 |
-| `scripts/qr.swift` | macOS 二维码生成与回读验证工具 |
+| live/ | 双端界面、48 个头像、插画、桌宠和成长流程源码 |
+| cloud/ | 构建器、移动设备外框、双端同步及兼容旧版本的模块 |
+| cloud/ecs/ | 当前版构建器、AI 前端、SQLite 服务、Nginx、systemd 及证书续签配置 |
+| cloud/functions/yj-web/ai.js | 当前 DeepSeek 接口、提示词、输入与引用校验 |
+| cloud/dist/ecs/ | 已构建的服务器端与网页发布文件 |
+| scripts/ | 本地启动、样例生成、复现测试和二维码脚本 |
 
-### 重新生成二维码
+## 5. 部署到新服务器
 
-在安装了 Swift 命令行工具的 Mac 上运行。部署到自己的地址后请相应更换网址。
-
-```sh
-swift scripts/qr.swift 'https://hot-unicorn-d7g24kz7lc00aa452-1458350181.tcloudbaseapp.com/m/' docs/qr/m.png
-swift scripts/qr.swift 'https://hot-unicorn-d7g24kz7lc00aa452-1458350181.tcloudbaseapp.com/pc/' docs/qr/pc.png
-```
-
-工程不包含真实学生记录、已登录会话、云环境凭证、DeepSeek 密钥或私有班级口令。还原当前线上数据需要另行授权的数据备份。
-
+在新服务器上复现请阅读 [阿里云部署说明](cloud/ecs/README.md)。旧版的 `npm run start:legacy`、[腾讯云说明](docs/cloudbase.md) 和 [单教师版本](live/README.md) 仅供兼容历史环境。默认启动使用阿里云版代码。

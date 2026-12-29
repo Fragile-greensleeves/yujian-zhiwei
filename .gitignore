@@ -24,3 +24,5 @@ cloud/*.sql
 *.p12
 yj-publish.json
 
+ai.env
+*.sqlite*

@@ -13,8 +13,12 @@
   },
   "scripts": {
     "build": "python3 live/build.py && python3 cloud/build.py",
-    "start": "npm run build && node cloud/local.cjs",
+    "start": "node scripts/start.cjs",
     "test": "npm run build && node --test cloud/local.test.cjs cloud/server.test.cjs live/server/*.test.js live/qa/*.test.cjs",
-    "build:cloud": "python3 live/build.py && node cloud/prepare.cjs && python3 cloud/build.py --cloud && python3 cloud/build-private.py --cloud"
+    "build:cloud": "python3 live/build.py && node cloud/prepare.cjs && python3 cloud/build.py --cloud && python3 cloud/build-private.py --cloud",
+    "build:ecs": "npm run build && python3 cloud/ecs/build.py",
+    "test:ecs": "npm run build:ecs && npm run test:quick",
+    "start:legacy": "npm run build && node cloud/local.cjs",
+    "test:quick": "node --test cloud/ecs/test.cjs scripts/repro.test.cjs"
   }
 }

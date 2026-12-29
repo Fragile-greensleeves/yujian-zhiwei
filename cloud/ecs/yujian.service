@@ -1,0 +1,24 @@
+[Unit]
+Description=Yujian shared classroom
+After=network.target
+
+[Service]
+User=yujian
+Group=yujian
+WorkingDirectory=/opt/yujian/app
+Environment=PUBLIC_ORIGIN=https://8.148.220.113
+EnvironmentFile=/etc/yujian/ai.env
+ExecStart=/opt/yujian/node /opt/yujian/app/server.cjs
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/yujian
+PrivateTmp=yes
+PrivateDevices=yes
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,5 @@
+Build reference: 2026-12-29
+Node.js v24.11.0
+npm 11.6.1
+Python 3.12.9
+cwebp 1.6.0
